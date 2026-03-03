@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <div class="sidebar">
+        <h2>Registrar</h2>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="students.html" class="active">Students</a></li>
+            <li><a href="sections.html">Sections</a></li>
+            <li><a href="index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <h1>Students</h1>
+
+        <div class="top-bar">
+            <input type="text" placeholder="Search student...">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Grade Level</th>
+                        <th>Status</th>
+                        <th>Section</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsTable">
+                    <!-- Backend Data -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+<script>
+document.querySelectorAll('.sidebar ul li a').forEach(link => {
+  link.addEventListener('click', function(event) {
+    event.preventDefault();  // Stop immediate navigation
+
+    const mainContent = document.querySelector('.main-content');
+    const href = this.getAttribute('href');
+
+    // Start fade out
+    mainContent.classList.add('fade-out');
+
+    // After transition, navigate to the link
+    setTimeout(() => {
+      window.location.href = href;
+    }, 300);  // Match the CSS duration (400ms)
+  });
+});
+</script>
+
+</body>
+</html>

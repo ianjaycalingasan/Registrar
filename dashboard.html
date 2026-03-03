@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrar Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- LOGO -->
+        <div class="logo-container">
+            <img src="Oro_Bible_Logo.png" alt="School Logo">
+        </div>
+
+        <h2>Registrar</h2>
+        <ul>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="sections.html">Sections</a></li>
+            <li><a href="index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Students</h3>
+                <div class="data-space"></div>
+            </div>
+
+            <div class="card">
+                <h3>Pending Enrollments</h3>
+                <div class="data-space"></div>
+            </div>
+
+            <div class="card">
+                <h3>Total Sections</h3>
+                <div class="data-space"></div>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <h3>Enrollment Notifications</h3>
+            <div class="notification-space"></div>
+        </div>
+    </div>
+
+</div>
+<script>
+document.querySelectorAll('.sidebar ul li a').forEach(link => {
+  link.addEventListener('click', function(event) {
+    event.preventDefault();  // Stop immediate navigation
+
+    const mainContent = document.querySelector('.main-content');
+    const href = this.getAttribute('href');
+
+    // Start fade out
+    mainContent.classList.add('fade-out');
+
+    // After transition, navigate to the link
+    setTimeout(() => {
+      window.location.href = href;
+    }, 300);  // Match the CSS duration (400ms)
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sections</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Registrar</h2>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="sections.html" class="active">Sections</a></li>
+            <li><a href="index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <h1>Sections</h1>
+
+        <div class="top-bar">
+            <button class="btn" onclick="openModal()">+ Create Section</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Section ID</th>
+                        <th>Section Name</th>
+                        <th>Grade Level</th>
+                        <th>Adviser</th>
+                        <th>Total Students</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="sectionsTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- CREATE SECTION MODAL -->
+<div id="sectionModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2>Create New Section</h2>
+
+        <div class="form-group">
+            <label>Section Name</label>
+            <input type="text" id="sectionName">
+        </div>
+
+        <div class="form-group">
+            <label>Grade Level</label>
+            <input type="text" id="gradeLevel">
+        </div>
+
+        <div class="form-group">
+            <label>Adviser</label>
+            <input type="text" id="adviser">
+        </div>
+
+        <button class="btn" onclick="saveSection()">Save Section</button>
+    </div>
+</div>
+
+<!-- VIEW STUDENTS MODAL -->
+<div id="studentsModal" class="modal" style="display:none;">
+    <div class="modal-content" style="width:80%;">
+        <span class="close-btn" onclick="closeStudentsModal()">&times;</span>
+        <h2 id="studentsModalTitle">Students</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Full Name</th>
+                        <th>Grade Level</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Blank for now -->
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top:15px; color:gray;">
+            (Student data will appear here once API & database integration is completed.)
+        </p>
+    </div>
+</div>
+
+<script>
+
+// Temporary memory storage (no database yet)
+let sections = [];
+
+// Open Create Modal
+function openModal() {
+    document.getElementById("sectionModal").style.display = "flex";
+}
+
+// Close Create Modal
+function closeModal() {
+    document.getElementById("sectionModal").style.display = "none";
+}
+
+// Open Students Modal
+function viewStudents(sectionName) {
+    document.getElementById("studentsModalTitle").innerText =
+        "Students - " + sectionName;
+
+    document.getElementById("studentsModal").style.display = "flex";
+}
+
+// Close Students Modal
+function closeStudentsModal() {
+    document.getElementById("studentsModal").style.display = "none";
+}
+
+// Save Section
+function saveSection() {
+    const sectionName = document.getElementById("sectionName").value.trim();
+    const gradeLevel = document.getElementById("gradeLevel").value.trim();
+    const adviser = document.getElementById("adviser").value.trim();
+
+    if (!sectionName || !gradeLevel || !adviser) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const newSection = {
+        id: "SEC-" + (sections.length + 1),
+        name: sectionName,
+        grade: gradeLevel,
+        adviser: adviser,
+        students: 0
+    };
+
+    sections.push(newSection);
+    renderSections();
+    closeModal();
+    clearForm();
+}
+
+// Render Sections Table
+function renderSections() {
+    const table = document.getElementById("sectionsTable");
+    table.innerHTML = "";
+
+    sections.forEach((section, index) => {
+        const row = `
+            <tr>
+                <td>${section.id}</td>
+                <td>${section.name}</td>
+                <td>${section.grade}</td>
+                <td>${section.adviser}</td>
+                <td>${section.students}</td>
+                <td>
+                    <button onclick="viewStudents('${section.name}')">View Students</button>
+                    <button onclick="deleteSection(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+}
+
+// Delete Section
+function deleteSection(index) {
+    if (confirm("Delete this section?")) {
+        sections.splice(index, 1);
+        renderSections();
+    }
+}
+
+// Clear Form
+function clearForm() {
+    document.getElementById("sectionName").value = "";
+    document.getElementById("gradeLevel").value = "";
+    document.getElementById("adviser").value = "";
+}
+
+</script>
+
+</body>
+</html>

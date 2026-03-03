@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <title>Registrar Portal Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="main-container">
+    <div class="login-container">
+
+        <h1 class="school-name">Oro Bible College</h1>
+
+        <div class="logo-container">
+            <img src="Oro_Bible_Logo.png" alt="  School Logo">
+        </div>
+
+        <h2>Registrar's Portal</h2>
+        <p>Login to access the system</p>
+
+        <form>
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <button type="button" class="login-btn" onclick="login()">Login</button>
+        </form>
+
+    </div>
+</div>
+
+<script> //Script for Animation and Alert
+function login() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const loginContainer = document.querySelector('.login-container');
+
+    if (username === "Admin" && password === "1234") {
+       
+        loginContainer.classList.add('fade-out');
+
+       
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 500); 
+    } else {
+        alert("Invalid Credentials");
+    }
+}
+</script>
+
+</body>
+</html>
